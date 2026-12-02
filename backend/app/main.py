@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.math_engine import lstm_step_numpy
@@ -20,9 +24,16 @@ from app.trainer import (
 
 app = FastAPI(title="LSTM Virtual Lab API", version="1.0.0")
 
+_default_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+_env_origins = [
+    o.strip()
+    for o in os.environ.get("ALLOWED_ORIGINS", "").split(",")
+    if o.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=_default_origins + _env_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -187,3 +198,26 @@ def api_put_state(user_id: str, payload: UserStatePayload):
         raise HTTPException(status_code=400, detail="Invalid user_id")
     updated = save_user_state(user_id, payload.state)
     return {"saved": True, "updatedAt": updated}
+
+
+# Serve built frontend assets when deployed as a unified single service (e.g. Render Docker Blueprint)
+_dist_env = os.environ.get("FRONTEND_DIST_DIR")
+FRONTEND_DIST = (
+    Path(_dist_env).resolve()
+    if _dist_env
+    else (Path(__file__).resolve().parent.parent.parent / "frontend" / "dist").resolve()
+)
+
+if (FRONTEND_DIST / "index.html").is_file():
+    _assets_dir = FRONTEND_DIST / "assets"
+    if _assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_assets_dir)), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_spa(full_path: str):
+        if full_path.startswith("api/") or full_path == "api":
+            raise HTTPException(status_code=404, detail="API endpoint not found")
+        candidate = (FRONTEND_DIST / full_path).resolve()
+        if full_path and candidate.is_relative_to(FRONTEND_DIST) and candidate.is_file():
+            return FileResponse(str(candidate))
+        return FileResponse(str(FRONTEND_DIST / "index.html"))

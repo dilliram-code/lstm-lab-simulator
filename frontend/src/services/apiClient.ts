@@ -1,4 +1,4 @@
-const API_BASE = '/api';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') || '/api';
 
 export interface BackendHealth {
   online: boolean;
@@ -14,7 +14,7 @@ export interface BackendHealth {
 
 export async function fetchBackendHealth(): Promise<BackendHealth> {
   try {
-    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(2000) });
+    const res = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return { online: false };
     const data = await res.json();
     return { online: true, ...data };

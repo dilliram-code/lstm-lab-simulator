@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: lstm-virtual-lab
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: LSTM_LAB_DB_PATH
+        value: /tmp/lstm_lab.db

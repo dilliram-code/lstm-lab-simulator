@@ -86,6 +86,13 @@ class BackendTestCase(unittest.TestCase):
         self.assertEqual(get_res.status_code, 200)
         self.assertEqual(get_res.json()["state"]["streak"], 3)
 
+    def test_spa_static_serving_and_api_404(self):
+        root_res = self.client.get("/")
+        self.assertEqual(root_res.status_code, 200)
+        self.assertIn("LSTM Virtual Lab", root_res.text)
+        missing_api = self.client.get("/api/nonexistent")
+        self.assertEqual(missing_api.status_code, 404)
+
 
 if __name__ == "__main__":
     unittest.main()
