@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  color-scheme: dark light;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Scientific Lab Palette: Deep Navy / Midnight Blue (dark) & Crisp Lab Paper (light) */
+  --bg-canvas: light-dark(#f4f7fc, #070c1a);
+  --bg-surface: light-dark(#ffffff, #0d1529);
+  --bg-elevated: light-dark(#eef3fb, #131f3a);
+  --bg-subtle: light-dark(#e4ecf8, #1a2847);
+
+  --border-subtle: light-dark(#d1dceb, #1f3056);
+  --border-strong: light-dark(#9eb4d4, #334e85);
+
+  --text-primary: light-dark(#0c172e, #f1f5ff);
+  --text-secondary: light-dark(#3b4f73, #a8b9dc);
+  --text-muted: light-dark(#5d7094, #7c91bc);
+
+  --accent-blue: light-dark(#1d5eff, #3b82f6);
+  --accent-cyan: light-dark(#0891b2, #22d3ee);
+  --accent-violet: light-dark(#6d28d9, #a78bfa);
+  --accent-green: light-dark(#059669, #34d399);
+  --accent-amber: light-dark(#d97706, #fbbf24);
+  --accent-coral: light-dark(#e11d48, #fb7185);
+
+  --glow-blue: light-dark(rgba(29, 94, 255, 0.14), rgba(59, 130, 246, 0.28));
+  --glow-cyan: light-dark(rgba(8, 145, 178, 0.14), rgba(34, 211, 238, 0.25));
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  accent-color: var(--accent-blue);
+  scrollbar-color: var(--border-strong) var(--bg-surface);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.lab-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.lab-glass {
+  background-color: light-dark(rgba(255, 255, 255, 0.85), rgba(13, 21, 41, 0.82));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}
+
+.lab-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.625rem;
+}
+
+/* Accessible focus rings */
+:where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility for screen readers and skip links */
+.visually-hidden {
+  position: absolute !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed !important;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  clip-path: none !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0.6rem 1rem !important;
+  background: var(--accent-blue);
+  color: #ffffff;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Native <dialog> scroll containment per modern-web-guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.875rem;
+  max-width: min(92vw, 44rem);
+  width: 100%;
+  margin: auto;
+  padding: 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+dialog::backdrop {
+  background: rgba(3, 7, 18, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .motion-animated {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01s !important;
+  }
+}
+
+.reduce-motion-active .motion-animated {
+  animation-duration: 0.01s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01s !important;
+}
+
+/* KaTeX overflow safety on narrow mobile viewports */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+  max-width: 100%;
+}
