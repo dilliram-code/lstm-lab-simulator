@@ -200,7 +200,7 @@ export const AdvancedAndCompareView: React.FC = () => {
               <KaTeXBlock latex={topic.formula} displayMode />
             </div>
 
-            <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200">
+            <div className="p-3.5 rounded-lg border badge-emerald text-xs">
               <strong>Engineering Best Practice:</strong> {topic.keyTip}
             </div>
           </div>

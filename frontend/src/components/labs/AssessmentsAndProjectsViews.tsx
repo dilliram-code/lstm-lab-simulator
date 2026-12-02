@@ -91,7 +91,7 @@ export const AssessmentsView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-bold">Mastery by Concept</h2>
           {weakConcepts.length > 0 && (
-            <span className="text-xs text-amber-300">
+            <span className="text-xs tone-amber">
               Recommended drill: Focus on <strong>{weakConcepts[0][0]}</strong> ({weakConcepts[0][1]}%)
             </span>
           )}
@@ -149,7 +149,7 @@ export const AssessmentsView: React.FC = () => {
           <button
             type="button"
             onClick={handleSubmit}
-            className="px-4 py-1.5 rounded-lg bg-[var(--accent-green)] text-slate-950 text-xs font-bold"
+            className="px-4 py-1.5 rounded-lg btn-green text-xs font-bold"
           >
             Evaluate Answers ({Object.keys(answers).length}/{questions.length})
           </button>
@@ -214,8 +214,8 @@ export const AssessmentsView: React.FC = () => {
                         given === opt
                           ? submitted
                             ? opt === q.correctAnswer
-                              ? 'border-emerald-500 bg-emerald-500/15 text-emerald-200'
-                              : 'border-rose-500 bg-rose-500/15 text-rose-200'
+                              ? 'badge-emerald font-semibold'
+                              : 'badge-rose font-semibold'
                             : 'border-[var(--accent-blue)] bg-[var(--glow-blue)]'
                           : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
                       }`}
@@ -238,7 +238,7 @@ export const AssessmentsView: React.FC = () => {
               {!submitted && <div className="text-[11px] text-[var(--text-muted)]">Hint: {q.hint}</div>}
 
               {submitted && (
-                <div className={`p-3 rounded-lg ${ok ? 'bg-emerald-500/15 text-emerald-200' : 'bg-rose-500/15 text-rose-200'}`}>
+                <div className={`p-3 rounded-lg border ${ok ? 'badge-emerald' : 'badge-rose'}`}>
                   <strong>{ok ? 'Correct!' : `Incorrect (Expected: ${q.correctAnswer}).`}</strong> {q.explanation}
                 </div>
               )}
@@ -324,7 +324,7 @@ export const ProjectsView: React.FC = () => {
                 selIdx === i
                   ? 'bg-[var(--accent-blue)] text-white border-transparent'
                   : done
-                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                    ? 'badge-emerald'
                     : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)]'
               }`}
             >
@@ -355,7 +355,7 @@ export const ProjectsView: React.FC = () => {
               type="button"
               onClick={() => markProjectComplete(proj.id)}
               className={`inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg font-semibold ${
-                isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-[var(--accent-green)] text-slate-950'
+                isDone ? 'badge-emerald border' : 'btn-green'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />

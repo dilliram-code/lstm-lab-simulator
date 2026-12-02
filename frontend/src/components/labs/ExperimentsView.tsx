@@ -176,7 +176,7 @@ export const ExperimentsView: React.FC = () => {
                 selIdx === i
                   ? 'bg-[var(--accent-blue)] text-white border-transparent'
                   : done
-                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                    ? 'badge-emerald'
                     : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)]'
               }`}
             >
@@ -276,7 +276,7 @@ export const ExperimentsView: React.FC = () => {
           </div>
 
           {summaryText && (
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 font-mono text-emerald-300">
+            <div className="p-2.5 rounded-lg border badge-emerald font-mono">
               {summaryText}
             </div>
           )}
