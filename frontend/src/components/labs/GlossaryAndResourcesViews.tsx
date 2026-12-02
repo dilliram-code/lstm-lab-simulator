@@ -86,10 +86,10 @@ export const GlossaryView: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="lab-elevated p-2.5">
-                <strong className="text-emerald-400">Beginner:</strong> {g.beginnerExplanation}
+                <strong className="tone-emerald">Beginner:</strong> {g.beginnerExplanation}
               </div>
               <div className="lab-elevated p-2.5">
-                <strong className="text-blue-400">Technical:</strong> {g.technicalExplanation}
+                <strong className="tone-blue">Technical:</strong> {g.technicalExplanation}
               </div>
             </div>
 
@@ -217,7 +217,7 @@ ${state.notes.map((n) => `## ${n.title} (${n.section})\n${n.content}\n`).join('\
                 setNoteTitle('');
                 setNoteContent('');
               }}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--accent-cyan)] text-slate-950 font-semibold"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg btn-cyan font-semibold"
             >
               <Plus className="w-3.5 h-3.5" /> Save Note
             </button>
@@ -232,7 +232,7 @@ ${state.notes.map((n) => `## ${n.title} (${n.section})\n${n.content}\n`).join('\
                     type="button"
                     onClick={() => deleteNote(n.id)}
                     aria-label={`Delete note ${n.title}`}
-                    className="text-rose-400 p-1"
+                    className="tone-rose p-1"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -247,7 +247,7 @@ ${state.notes.map((n) => `## ${n.title} (${n.section})\n${n.content}\n`).join('\
         <section className="lg:col-span-6 space-y-5 text-xs">
           <div className="lab-card p-5 space-y-3">
             <h2 className="text-base font-bold flex items-center gap-1.5">
-              <Bookmark className="w-4 h-4 text-amber-400" /> Bookmarks ({state.bookmarks.length})
+              <Bookmark className="w-4 h-4 tone-amber" /> Bookmarks ({state.bookmarks.length})
             </h2>
             {state.bookmarks.map((bm) => (
               <div key={bm.id} className="lab-elevated p-2.5 flex justify-between items-center">
