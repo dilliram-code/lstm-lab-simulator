@@ -1,22 +1,63 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { LabProvider, useLab } from './context/LabContext';
 import { AppShell } from './components/layout/AppShell';
 import { DashboardView } from './components/dashboard/DashboardView';
-import { RoadmapView } from './components/dashboard/RoadmapView';
-import { LessonModuleView } from './components/curriculum/LessonModuleView';
-import { LSTMArchitectureView } from './components/labs/LSTMArchitectureView';
-import { GateMasterclassView } from './components/labs/GateMasterclassView';
-import { MathPlaygroundView } from './components/labs/MathPlaygroundView';
-import { CompactSideSimulator, LiveSimulatorView } from './components/labs/LiveSimulatorView';
-import { BPTTLabView, ForwardPropagationView } from './components/labs/ForwardAndBPTTViews';
-import { TrainingLabView } from './components/labs/TrainingLabView';
-import { NNBuilderView } from './components/labs/NNBuilderView';
-import { CodingLabView } from './components/labs/CodingLabView';
-import { ApplicationsView } from './components/labs/ApplicationsView';
-import { AdvancedAndCompareView } from './components/labs/AdvancedAndCompareView';
-import { ExperimentsView } from './components/labs/ExperimentsView';
-import { AssessmentsView, ProjectsView } from './components/labs/AssessmentsAndProjectsViews';
-import { GlossaryView, ResourcesView } from './components/labs/GlossaryAndResourcesViews';
+import { CompactSideSimulator } from './components/labs/LiveSimulatorView';
+
+const RoadmapView = lazy(() =>
+  import('./components/dashboard/RoadmapView').then((m) => ({ default: m.RoadmapView }))
+);
+const LessonModuleView = lazy(() =>
+  import('./components/curriculum/LessonModuleView').then((m) => ({ default: m.LessonModuleView }))
+);
+const LSTMArchitectureView = lazy(() =>
+  import('./components/labs/LSTMArchitectureView').then((m) => ({ default: m.LSTMArchitectureView }))
+);
+const GateMasterclassView = lazy(() =>
+  import('./components/labs/GateMasterclassView').then((m) => ({ default: m.GateMasterclassView }))
+);
+const MathPlaygroundView = lazy(() =>
+  import('./components/labs/MathPlaygroundView').then((m) => ({ default: m.MathPlaygroundView }))
+);
+const LiveSimulatorView = lazy(() =>
+  import('./components/labs/LiveSimulatorView').then((m) => ({ default: m.LiveSimulatorView }))
+);
+const ForwardPropagationView = lazy(() =>
+  import('./components/labs/ForwardAndBPTTViews').then((m) => ({ default: m.ForwardPropagationView }))
+);
+const BPTTLabView = lazy(() =>
+  import('./components/labs/ForwardAndBPTTViews').then((m) => ({ default: m.BPTTLabView }))
+);
+const TrainingLabView = lazy(() =>
+  import('./components/labs/TrainingLabView').then((m) => ({ default: m.TrainingLabView }))
+);
+const NNBuilderView = lazy(() =>
+  import('./components/labs/NNBuilderView').then((m) => ({ default: m.NNBuilderView }))
+);
+const CodingLabView = lazy(() =>
+  import('./components/labs/CodingLabView').then((m) => ({ default: m.CodingLabView }))
+);
+const ApplicationsView = lazy(() =>
+  import('./components/labs/ApplicationsView').then((m) => ({ default: m.ApplicationsView }))
+);
+const AdvancedAndCompareView = lazy(() =>
+  import('./components/labs/AdvancedAndCompareView').then((m) => ({ default: m.AdvancedAndCompareView }))
+);
+const ExperimentsView = lazy(() =>
+  import('./components/labs/ExperimentsView').then((m) => ({ default: m.ExperimentsView }))
+);
+const AssessmentsView = lazy(() =>
+  import('./components/labs/AssessmentsAndProjectsViews').then((m) => ({ default: m.AssessmentsView }))
+);
+const ProjectsView = lazy(() =>
+  import('./components/labs/AssessmentsAndProjectsViews').then((m) => ({ default: m.ProjectsView }))
+);
+const GlossaryView = lazy(() =>
+  import('./components/labs/GlossaryAndResourcesViews').then((m) => ({ default: m.GlossaryView }))
+);
+const ResourcesView = lazy(() =>
+  import('./components/labs/GlossaryAndResourcesViews').then((m) => ({ default: m.ResourcesView }))
+);
 
 const WorkspaceRouter: React.FC = () => {
   const { state } = useLab();
@@ -70,7 +111,19 @@ const WorkspaceRouter: React.FC = () => {
     }
   };
 
-  return <AppShell splitPanel={<CompactSideSimulator />}>{renderSection()}</AppShell>;
+  return (
+    <AppShell splitPanel={<CompactSideSimulator />}>
+      <Suspense
+        fallback={
+          <div className="lab-card p-8 text-center text-sm text-[var(--text-secondary)]">
+            Loading laboratory module...
+          </div>
+        }
+      >
+        {renderSection()}
+      </Suspense>
+    </AppShell>
+  );
 };
 
 export function App() {
