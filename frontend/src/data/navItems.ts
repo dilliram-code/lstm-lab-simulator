@@ -1,0 +1,155 @@
+import { NavItem, NavSectionId } from '../types/lab';
+
+export const NAV_ITEMS: NavItem[] = [
+  { id: 'dashboard', order: 1, label: 'Dashboard', group: 'Core', description: 'Overview, mastery analytics, recommendations' },
+  { id: 'roadmap', order: 2, label: 'Learning Roadmap', group: 'Core', description: 'Connected curriculum graph & milestones' },
+  { id: 'foundations', order: 3, label: 'Foundations of Deep Learning', group: 'Curriculum', description: '17 lessons + interactive neuron lab' },
+  { id: 'rnn', order: 4, label: 'Understanding RNN', group: 'Curriculum', description: '14 lessons + 5-step RNN laboratory' },
+  { id: 'intro-lstm', order: 5, label: 'Introduction to LSTM', group: 'Curriculum', description: '12 lessons + memory notebook analogy' },
+  { id: 'architecture', order: 6, label: 'LSTM Architecture', group: 'Curriculum', description: '17-component interactive cell & 5-step unrolled view' },
+  { id: 'gates', order: 7, label: 'LSTM Gates', group: 'Curriculum', description: 'Masterclasses for Forget, Input, Candidate, Cell, Output, Hidden' },
+  { id: 'math-lab', order: 8, label: 'Mathematical Playground', group: 'Laboratories', description: 'Calculators, function graphs, matrix ops, derivations' },
+  { id: 'simulator', order: 9, label: 'Interactive LSTM Simulator', group: 'Laboratories', description: 'Live numerical engine + 12-stage particle animation' },
+  { id: 'forward-prop', order: 10, label: 'Forward Propagation', group: 'Laboratories', description: 'Multi-step sequence trace & worked calculations' },
+  { id: 'bptt', order: 11, label: 'Backpropagation Through Time', group: 'Laboratories', description: 'Gradient flow, cell highway, clipping & decay' },
+  { id: 'training', order: 12, label: 'Training Laboratory', group: 'Laboratories', description: 'Dataset prep, PyTorch training, metrics & residuals' },
+  { id: 'builder', order: 13, label: 'Neural Network Builder', group: 'Laboratories', description: 'Visual layer builder with shape validation & Keras/PyTorch export' },
+  { id: 'coding-lab', order: 14, label: 'Python Coding Lab', group: 'Laboratories', description: '18-lesson curriculum + isolated Python sandbox' },
+  { id: 'applications', order: 15, label: 'Real-World Applications', group: 'Applied & Mastery', description: '7 full applications with live interactive demos' },
+  { id: 'advanced', order: 16, label: 'Advanced LSTM', group: 'Applied & Mastery', description: '18 advanced topics & 5-architecture comparative lab' },
+  { id: 'experiments', order: 17, label: 'Experiments', group: 'Applied & Mastery', description: '12 repeatable controlled experiments & report export' },
+  { id: 'assessments', order: 18, label: 'Assessments', group: 'Applied & Mastery', description: 'Multi-type quizzes, concept mastery & certificates' },
+  { id: 'projects', order: 19, label: 'Projects', group: 'Applied & Mastery', description: '7 guided capstone projects + final independent challenge' },
+  { id: 'glossary', order: 20, label: 'Glossary', group: 'Reference', description: 'Searchable technical knowledge base (30+ terms)' },
+  { id: 'resources', order: 21, label: 'Resources', group: 'Reference', description: 'Notes, bookmarks, saved equations, exports & sheets' },
+];
+
+export interface RoadmapNode {
+  id: string;
+  title: string;
+  subtitle: string;
+  section: NavSectionId;
+  prerequisiteIds: string[];
+  requiredLessonIds: string[];
+  requiredConcepts: string[];
+}
+
+export const ROADMAP_NODES: RoadmapNode[] = [
+  {
+    id: 'rm-dl-foundations',
+    title: 'Deep Learning Foundations',
+    subtitle: 'AI, ML, Neurons, Weights, Activations',
+    section: 'foundations',
+    prerequisiteIds: [],
+    requiredLessonIds: ['m1-1', 'm1-4', 'm1-6', 'm1-8'],
+    requiredConcepts: ['Neurons & Weights', 'Activation Functions'],
+  },
+  {
+    id: 'rm-neural-nets',
+    title: 'Neural Networks',
+    subtitle: 'Loss, Gradient Descent, Backprop, Chain Rule',
+    section: 'foundations',
+    prerequisiteIds: ['rm-dl-foundations'],
+    requiredLessonIds: ['m1-12', 'm1-13', 'm1-14', 'm1-15'],
+    requiredConcepts: ['Backpropagation & Chain Rule'],
+  },
+  {
+    id: 'rm-seq-data',
+    title: 'Sequential Data',
+    subtitle: 'Temporal order, windows, sequences',
+    section: 'rnn',
+    prerequisiteIds: ['rm-neural-nets'],
+    requiredLessonIds: ['m1-17', 'm2-1', 'm2-2', 'm2-3'],
+    requiredConcepts: ['Sequential Data'],
+  },
+  {
+    id: 'rm-rnn',
+    title: 'RNN',
+    subtitle: 'Recurrence, unrolling, vanishing gradients',
+    section: 'rnn',
+    prerequisiteIds: ['rm-seq-data'],
+    requiredLessonIds: ['m2-4', 'm2-8', 'm2-11', 'm2-14'],
+    requiredConcepts: ['Recurrent Neural Networks', 'Vanishing Gradients'],
+  },
+  {
+    id: 'rm-lstm-fund',
+    title: 'LSTM Fundamentals',
+    subtitle: 'Memory cell, short vs long-term memory',
+    section: 'intro-lstm',
+    prerequisiteIds: ['rm-rnn'],
+    requiredLessonIds: ['m3-1', 'm3-5', 'm3-7', 'm3-8'],
+    requiredConcepts: ['Cell State'],
+  },
+  {
+    id: 'rm-lstm-arch',
+    title: 'LSTM Architecture',
+    subtitle: '17-component cell & unrolled diagram',
+    section: 'architecture',
+    prerequisiteIds: ['rm-lstm-fund'],
+    requiredLessonIds: ['m4-1', 'm4-2', 'm4-3', 'm4-4'],
+    requiredConcepts: ['LSTM Architecture'],
+  },
+  {
+    id: 'rm-lstm-gates',
+    title: 'LSTM Gates',
+    subtitle: 'Forget, Input, Candidate, Cell, Output, Hidden',
+    section: 'gates',
+    prerequisiteIds: ['rm-lstm-arch'],
+    requiredLessonIds: [],
+    requiredConcepts: ['Forget Gate', 'Input Gate', 'Output Gate'],
+  },
+  {
+    id: 'rm-math',
+    title: 'Mathematics',
+    subtitle: 'Matrices, Hadamard, Sigmoid, Tanh, Derivatives',
+    section: 'math-lab',
+    prerequisiteIds: ['rm-lstm-gates'],
+    requiredLessonIds: [],
+    requiredConcepts: ['LSTM Equations'],
+  },
+  {
+    id: 'rm-sim',
+    title: 'Simulation',
+    subtitle: 'Live LSTM Simulator & 12-stage flow',
+    section: 'simulator',
+    prerequisiteIds: ['rm-math'],
+    requiredLessonIds: [],
+    requiredConcepts: ['Forward Propagation'],
+  },
+  {
+    id: 'rm-training',
+    title: 'Training',
+    subtitle: 'BPTT, datasets, metrics, optimization',
+    section: 'training',
+    prerequisiteIds: ['rm-sim'],
+    requiredLessonIds: [],
+    requiredConcepts: ['BPTT', 'Model Evaluation'],
+  },
+  {
+    id: 'rm-impl',
+    title: 'Implementation',
+    subtitle: 'Builder & Python Coding Lab',
+    section: 'coding-lab',
+    prerequisiteIds: ['rm-training'],
+    requiredLessonIds: [],
+    requiredConcepts: ['PyTorch & Keras Implementation'],
+  },
+  {
+    id: 'rm-adv',
+    title: 'Advanced Architectures',
+    subtitle: 'Stacked, BiLSTM, Seq2Seq, Attention, GRU vs Transformer',
+    section: 'advanced',
+    prerequisiteIds: ['rm-impl'],
+    requiredLessonIds: [],
+    requiredConcepts: ['Advanced Architectures'],
+  },
+  {
+    id: 'rm-projects',
+    title: 'Real-World Projects',
+    subtitle: 'Forecasting, NLP, Audio & Capstone',
+    section: 'projects',
+    prerequisiteIds: ['rm-adv'],
+    requiredLessonIds: [],
+    requiredConcepts: ['Real-World Modeling'],
+  },
+];
