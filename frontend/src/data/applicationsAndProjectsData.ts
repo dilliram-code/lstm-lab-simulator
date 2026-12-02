@@ -367,7 +367,7 @@ m = StackedLSTM()
 print("Total params:", sum(p.numel() for p in m.parameters()))
 print("Sample output shape:", m(torch.randn(8, 12, 1)).shape)`,
     evaluation: 'Compare validation RMSE and parameter count against single-layer LSTM.',
-    expectedResults: 'Total parameters = 7,321; output shape (8, 1).',
+    expectedResults: 'Total parameters = 7,417 (PyTorch bias_ih + bias_hh); output shape (8, 1).',
     interpretation: 'Note that PyTorch applies `dropout` strictly between stacked layers, preserving horizontal cell state.',
     extensions: ['Add residual skip connections between stacked LSTM layers'],
   },

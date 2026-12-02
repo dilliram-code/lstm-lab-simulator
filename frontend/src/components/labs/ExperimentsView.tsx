@@ -288,7 +288,7 @@ export const ExperimentsView: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                   <XAxis dataKey="x" stroke="#94a3b8" tick={{ fontSize: 10 }} />
                   <YAxis stroke="#94a3b8" tick={{ fontSize: 10 }} />
-                  <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 11 }} />
+                  <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 11 }} />
                   <Line type="monotone" dataKey="seriesA" name={exp.experimentNumber <= 5 ? 'Cell State C_t' : 'Train Loss'} stroke="#22d3ee" strokeWidth={2} dot={false} />
                   <Line type="monotone" dataKey="seriesB" name={exp.experimentNumber <= 5 ? 'Hidden State h_t' : 'Val Loss'} stroke="#fbbf24" strokeWidth={2} dot={false} />
                 </LineChart>

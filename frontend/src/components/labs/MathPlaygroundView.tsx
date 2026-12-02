@@ -246,7 +246,7 @@ export const MathPlaygroundView: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                 <XAxis dataKey="z" type="number" domain={[-5, 5]} stroke="#94a3b8" tick={{ fontSize: 11 }} />
                 <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} />
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 12 }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 12 }} />
                 <ReferenceLine x={zInput} stroke="#fbbf24" strokeDasharray="4 4" />
                 <Line type="monotone" dataKey={scalarFn} stroke="#22d3ee" strokeWidth={2.5} dot={false} />
                 <Line type="monotone" dataKey={`${scalarFn}Prime`} name="Derivative" stroke="#fb7185" strokeWidth={2} dot={false} />
@@ -271,7 +271,7 @@ export const MathPlaygroundView: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                     <XAxis dataKey="z" stroke="#94a3b8" tick={{ fontSize: 10 }} />
                     <YAxis stroke="#94a3b8" tick={{ fontSize: 10 }} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 11 }} />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 11 }} />
                     <Line type="monotone" dataKey={c.key} name="f(z)" stroke={c.color} strokeWidth={2.5} dot={false} />
                     <Line type="monotone" dataKey={c.dKey} name="f'(z)" stroke="#fbbf24" strokeWidth={1.8} dot={false} />
                   </LineChart>

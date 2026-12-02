@@ -330,7 +330,7 @@ export const TrainingLabView: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                     <XAxis dataKey="epoch" stroke="#94a3b8" tick={{ fontSize: 10 }} />
                     <YAxis stroke="#94a3b8" tick={{ fontSize: 10 }} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 11 }} />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 11 }} />
                     <Line type="monotone" dataKey="trainLoss" name="Train Loss" stroke="#3b82f6" strokeWidth={2} dot={false} />
                     <Line type="monotone" dataKey="valLoss" name="Val Loss" stroke="#22d3ee" strokeWidth={2} dot={false} />
                   </LineChart>
@@ -346,7 +346,7 @@ export const TrainingLabView: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                     <XAxis dataKey="idx" stroke="#94a3b8" tick={{ fontSize: 10 }} />
                     <YAxis stroke="#94a3b8" tick={{ fontSize: 10 }} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 11 }} />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 11 }} />
                     <Line type="monotone" dataKey="actual" name="Actual" stroke="#34d399" strokeWidth={2} dot={false} />
                     <Line type="monotone" dataKey="predicted" name="Predicted" stroke="#fbbf24" strokeWidth={2} dot={false} />
                   </LineChart>
@@ -362,7 +362,7 @@ export const TrainingLabView: React.FC = () => {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                     <XAxis dataKey="idx" stroke="#94a3b8" tick={{ fontSize: 10 }} />
                     <YAxis stroke="#94a3b8" tick={{ fontSize: 10 }} />
-                    <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 11 }} />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 11 }} />
                     <Bar dataKey="residual" name="Residual" fill="#fb7185" />
                   </BarChart>
                 </ResponsiveContainer>

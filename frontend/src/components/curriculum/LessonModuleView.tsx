@@ -138,7 +138,7 @@ const SimpleNeuronLab: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                 <XAxis dataKey="z" stroke="#94a3b8" tick={{ fontSize: 11 }} />
                 <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} />
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 12 }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 12 }} />
                 <Line type="monotone" dataKey="sigmoid" stroke="#22d3ee" strokeWidth={act === 'sigmoid' ? 3 : 1.5} dot={false} />
                 <Line type="monotone" dataKey="tanh" stroke="#a78bfa" strokeWidth={act === 'tanh' ? 3 : 1.5} dot={false} />
                 <Line type="monotone" dataKey="relu" stroke="#34d399" strokeWidth={act === 'relu' ? 3 : 1.5} dot={false} />

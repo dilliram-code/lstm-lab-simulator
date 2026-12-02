@@ -392,7 +392,7 @@ export const AppShell: React.FC<{
         {/* Desktop Left Sidebar */}
         <aside
           aria-label="Course and Laboratory Sidebar"
-          className="hidden lg:block w-68 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-y-auto max-h-[calc(100dvh-3.5rem)] sticky top-[3.5rem]"
+          className="hidden lg:block w-[272px] shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-y-auto max-h-[calc(100dvh-3.5rem)] sticky top-[3.5rem]"
         >
           <SidebarList />
         </aside>

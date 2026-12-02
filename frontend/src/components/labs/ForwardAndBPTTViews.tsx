@@ -190,7 +190,7 @@ export const ForwardPropagationView: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                 <XAxis dataKey="step" stroke="#94a3b8" tick={{ fontSize: 11 }} />
                 <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} />
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 12 }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 12 }} />
                 <Line type="monotone" dataKey="C" name="Cell State C_t" stroke="#22d3ee" strokeWidth={2.5} />
                 <Line type="monotone" dataKey="h" name="Hidden State h_t" stroke="#60a5fa" strokeWidth={2.5} />
                 <Line type="monotone" dataKey="f" name="Forget Gate f_t" stroke="#fbbf24" strokeWidth={1.8} />
@@ -365,7 +365,7 @@ export const BPTTLabView: React.FC = () => {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                 <XAxis dataKey="step" stroke="#94a3b8" tick={{ fontSize: 11 }} />
                 <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} />
-                <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 12 }} />
+                <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 12 }} />
                 <Bar dataKey="lstmCarry" name="LSTM Carry Π f_t" fill="#22d3ee" />
                 <Bar dataKey="vanillaRnnApprox" name="Vanilla RNN Decay" fill="#fb7185" />
               </BarChart>

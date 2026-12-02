@@ -310,7 +310,7 @@ export const ApplicationsView: React.FC = () => {
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                       <XAxis dataKey="step" stroke="#94a3b8" tick={{ fontSize: 10 }} />
                       <YAxis stroke="#94a3b8" tick={{ fontSize: 10 }} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 11 }} />
+                      <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 11 }} />
                       <Line type="monotone" dataKey="actual" stroke="#34d399" strokeWidth={2} dot={false} />
                       <Line type="monotone" dataKey="predicted" stroke="#fbbf24" strokeWidth={2} dot={false} />
                     </LineChart>
@@ -400,7 +400,7 @@ export const ApplicationsView: React.FC = () => {
                       <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" />
                       <XAxis dataKey="token" stroke="#94a3b8" tick={{ fontSize: 11 }} />
                       <YAxis stroke="#94a3b8" tick={{ fontSize: 11 }} />
-                      <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', fontSize: 11 }} />
+                      <Tooltip contentStyle={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-strong)', color: 'var(--text-primary)', fontSize: 11 }} />
                       <Bar dataKey="hiddenNorm" name="||h_t|| Hidden State Magnitude" fill="#22d3ee" />
                     </BarChart>
                   </ResponsiveContainer>
@@ -439,7 +439,7 @@ export const ApplicationsView: React.FC = () => {
               </div>
               <div className="space-y-1">
                 {spectrogramGrid.map((row, r) => (
-                  <div key={r} className="grid grid-cols-16 gap-1">
+                  <div key={r} className="grid gap-1" style={{ gridTemplateColumns: 'repeat(16, minmax(0, 1fr))' }}>
                     {row.map((val, c) => (
                       <div
                         key={c}

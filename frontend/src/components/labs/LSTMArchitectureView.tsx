@@ -639,32 +639,35 @@ export const LSTMArchitectureView: React.FC = () => {
                   <text x="135" y="55" fill="#64748b" fontSize="12" fontWeight="700">LSTM CELL (TIME STEP t)</text>
 
                   {/* Top Cell State Highway */}
-                  <line x1="90" y1="95" x2="290" y2="95" stroke="#22d3ee" strokeWidth="4" opacity={stage >= 3 ? 1 : 0.25} />
+                  <line x1="92" y1="95" x2="290" y2="95" stroke="#22d3ee" strokeWidth="4" opacity={stage >= 3 ? 1 : 0.25} />
                   <line x1="330" y1="95" x2="540" y2="95" stroke="#22d3ee" strokeWidth="4" opacity={stage >= 8 ? 1 : 0.25} />
                   <line x1="580" y1="95" x2="845" y2="95" stroke="#22d3ee" strokeWidth="4" opacity={stage >= 10 ? 1 : 0.25} />
 
                   {/* Bottom Hidden & Concat Bus */}
-                  <line x1="90" y1="395" x2="170" y2="395" stroke="#60a5fa" strokeWidth="3" opacity={stage >= 2 ? 1 : 0.25} />
-                  <line x1="170" y1="455" x2="170" y2="415" stroke="#34d399" strokeWidth="3" opacity={stage >= 1 ? 1 : 0.25} />
+                  <line x1="92" y1="395" x2="135" y2="395" stroke="#60a5fa" strokeWidth="3" opacity={stage >= 2 ? 1 : 0.25} />
+                  <line x1="170" y1="452" x2="170" y2="415" stroke="#34d399" strokeWidth="3" opacity={stage >= 1 ? 1 : 0.25} />
                   {/* Concat to 4 gates */}
-                  <path d="M 215 395 H 700" stroke="#60a5fa" strokeWidth="2.5" fill="none" opacity={stage >= 4 ? 1 : 0.25} />
-                  <line x1="275" y1="395" x2="275" y2="345" stroke="#f59e0b" strokeWidth="2" opacity={stage >= 5 ? 1 : 0.25} />
-                  <line x1="415" y1="395" x2="415" y2="345" stroke="#10b981" strokeWidth="2" opacity={stage >= 6 ? 1 : 0.25} />
-                  <line x1="535" y1="395" x2="535" y2="345" stroke="#a78bfa" strokeWidth="2" opacity={stage >= 7 ? 1 : 0.25} />
-                  <line x1="680" y1="395" x2="680" y2="345" stroke="#38bdf8" strokeWidth="2" opacity={stage >= 11 ? 1 : 0.25} />
+                  <path d="M 215 395 H 680" stroke="#60a5fa" strokeWidth="2.5" fill="none" opacity={stage >= 4 ? 1 : 0.25} />
+                  <line x1="292" y1="395" x2="292" y2="346" stroke="#f59e0b" strokeWidth="2" opacity={stage >= 5 ? 1 : 0.25} />
+                  <line x1="310" y1="318" x2="310" y2="299" stroke="#f59e0b" strokeWidth="2" opacity={stage >= 5 ? 1 : 0.25} />
+                  <line x1="420" y1="395" x2="420" y2="346" stroke="#10b981" strokeWidth="2" opacity={stage >= 6 ? 1 : 0.25} />
+                  <line x1="420" y1="318" x2="420" y2="299" stroke="#10b981" strokeWidth="2" opacity={stage >= 6 ? 1 : 0.25} />
+                  <line x1="540" y1="395" x2="540" y2="346" stroke="#a78bfa" strokeWidth="2" opacity={stage >= 7 ? 1 : 0.25} />
+                  <line x1="540" y1="318" x2="540" y2="299" stroke="#a78bfa" strokeWidth="2" opacity={stage >= 7 ? 1 : 0.25} />
+                  <line x1="680" y1="395" x2="680" y2="346" stroke="#38bdf8" strokeWidth="2" opacity={stage >= 11 ? 1 : 0.25} />
+                  <line x1="680" y1="318" x2="680" y2="299" stroke="#38bdf8" strokeWidth="2" opacity={stage >= 11 ? 1 : 0.25} />
 
                   {/* Gate Vertical Flows */}
                   <line x1="310" y1="245" x2="310" y2="115" stroke="#f59e0b" strokeWidth="2.5" opacity={stage >= 5 ? 1 : 0.25} />
-                  <path d="M 415 245 V 175 H 460" stroke="#10b981" strokeWidth="2.5" fill="none" opacity={stage >= 6 ? 1 : 0.25} />
-                  <path d="M 535 245 V 175 H 500" stroke="#a78bfa" strokeWidth="2.5" fill="none" opacity={stage >= 7 ? 1 : 0.25} />
+                  <path d="M 420 245 V 175 H 460" stroke="#10b981" strokeWidth="2.5" fill="none" opacity={stage >= 6 ? 1 : 0.25} />
+                  <path d="M 540 245 V 175 H 500" stroke="#a78bfa" strokeWidth="2.5" fill="none" opacity={stage >= 7 ? 1 : 0.25} />
                   <path d="M 480 155 V 135 H 560 V 115" stroke="#34d399" strokeWidth="2.5" fill="none" opacity={stage >= 9 ? 1 : 0.25} />
 
                   {/* Output Branch */}
                   <path d="M 650 95 V 150" stroke="#22d3ee" strokeWidth="2.5" fill="none" opacity={stage >= 10 ? 1 : 0.25} />
-                  <line x1="650" y1="195" x2="680" y2="225" stroke="#22d3ee" strokeWidth="2" opacity={stage >= 12 ? 1 : 0.25} />
-                  <line x1="680" y1="245" x2="680" y2="242" stroke="#38bdf8" strokeWidth="2" />
-                  <path d="M 680 245 V 225" stroke="#38bdf8" strokeWidth="2.5" fill="none" opacity={stage >= 11 ? 1 : 0.25} />
-                  <path d="M 702 225 H 845" stroke="#60a5fa" strokeWidth="3.5" fill="none" opacity={stage >= 12 ? 1 : 0.25} />
+                  <path d="M 650 186 V 220 H 661" stroke="#22d3ee" strokeWidth="2" fill="none" opacity={stage >= 12 ? 1 : 0.25} />
+                  <path d="M 680 245 V 239" stroke="#38bdf8" strokeWidth="2.5" fill="none" opacity={stage >= 11 ? 1 : 0.25} />
+                  <path d="M 699 220 H 845" stroke="#60a5fa" strokeWidth="3.5" fill="none" opacity={stage >= 12 ? 1 : 0.25} />
 
                   {/* Animated Signal Particle when Auto-Play is on and Reduced Motion is off */}
                   {autoPlay && !reduceMotion && (

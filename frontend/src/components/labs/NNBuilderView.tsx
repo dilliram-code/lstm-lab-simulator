@@ -103,7 +103,8 @@ export const NNBuilderView: React.FC = () => {
         }
         const H = l.units;
         const mult = l.kind === 'LSTM' ? 4 : l.kind === 'GRU' ? 3 : l.kind === 'Bidirectional' ? 8 : 1;
-        const params = mult * H * (H + curDim + 1);
+        const biasFactor = framework === 'pytorch' ? 2 : 1;
+        const params = mult * H * (H + curDim + biasFactor);
         const outDim = l.kind === 'Bidirectional' ? H * 2 : H;
         is3D = Boolean(l.returnSequences);
         curDim = outDim;
@@ -143,7 +144,7 @@ export const NNBuilderView: React.FC = () => {
       }
     }
     return rows;
-  }, [layers]);
+  }, [layers, framework]);
 
   const hasError = analysis.some((a) => Boolean(a.error));
   const totalParams = analysis.reduce((acc, a) => acc + a.params, 0);
