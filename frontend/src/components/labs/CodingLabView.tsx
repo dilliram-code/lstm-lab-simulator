@@ -107,7 +107,7 @@ export const CodingLabView: React.FC = () => {
           </p>
         </div>
         <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-          <ShieldCheck className={`w-4 h-4 ${backendHealth.online ? 'text-emerald-400' : 'text-amber-400'}`} />
+          <ShieldCheck className={`w-4 h-4 ${backendHealth.online ? 'tone-emerald' : 'tone-amber'}`} />
           <span>
             {backendHealth.online
               ? 'Isolated Python Sandbox Ready (NumPy / Pandas / Sklearn / PyTorch)'
@@ -153,7 +153,7 @@ export const CodingLabView: React.FC = () => {
                 onClick={() => handleModeChange(m.id)}
                 className={`px-2.5 py-1.5 rounded-lg font-semibold ${
                   mode === m.id
-                    ? 'bg-[var(--accent-cyan)] text-slate-950'
+                    ? 'btn-cyan'
                     : 'bg-[var(--bg-elevated)] border border-[var(--border-subtle)]'
                 }`}
               >
@@ -217,7 +217,7 @@ export const CodingLabView: React.FC = () => {
                 type="button"
                 onClick={handleRun}
                 disabled={running}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[var(--accent-green)] text-slate-950 font-bold"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded btn-green font-bold"
               >
                 {running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-current" />}
                 Run Code
@@ -270,7 +270,7 @@ export const CodingLabView: React.FC = () => {
             <div className="text-xs font-bold uppercase text-[var(--accent-cyan)]">Output Console</div>
             {execResult ? (
               <div className="space-y-2">
-                <div className={`text-[11px] font-semibold ${execResult.executed && execResult.success ? 'text-emerald-400' : 'text-amber-400'}`}>
+                <div className={`text-[11px] font-semibold ${execResult.executed && execResult.success ? 'tone-emerald' : 'tone-amber'}`}>
                   {execResult.executed
                     ? execResult.success
                       ? 'Executed Successfully in Isolated Python Sandbox'
@@ -283,7 +283,7 @@ export const CodingLabView: React.FC = () => {
                   </pre>
                 )}
                 {execResult.stderr && (
-                  <pre className="p-3 rounded-lg bg-rose-950/30 border border-rose-500/40 text-rose-300 text-xs font-mono overflow-x-auto m-0 whitespace-pre-wrap">
+                  <pre className="p-3 rounded-lg border badge-rose text-xs font-mono overflow-x-auto m-0 whitespace-pre-wrap">
                     {execResult.stderr}
                   </pre>
                 )}

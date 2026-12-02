@@ -157,7 +157,7 @@ export const AdvancedAndCompareView: React.FC = () => {
             aria-selected={tab === 'compare'}
             onClick={() => setTab('compare')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-              tab === 'compare' ? 'bg-[var(--accent-cyan)] text-slate-950' : 'bg-[var(--bg-elevated)] border border-[var(--border-subtle)]'
+              tab === 'compare' ? 'btn-cyan' : 'bg-[var(--bg-elevated)] border border-[var(--border-subtle)]'
             }`}
           >
             Comparative Architecture Lab

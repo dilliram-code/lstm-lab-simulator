@@ -289,7 +289,7 @@ export const TrainingLabView: React.FC = () => {
       </section>
 
       {error && (
-        <div role="alert" className="p-3 rounded-lg bg-rose-500/15 border border-rose-500 text-rose-300 text-xs">
+        <div role="alert" className="p-3 rounded-lg border badge-rose text-xs">
           {error}
         </div>
       )}

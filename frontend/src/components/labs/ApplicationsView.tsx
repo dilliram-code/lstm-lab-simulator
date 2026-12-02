@@ -245,12 +245,12 @@ export const ApplicationsView: React.FC = () => {
             <p className="text-xs text-[var(--text-secondary)] m-0">{app.tagline}</p>
           </div>
           {app.interactiveMode === 'stock' && (
-            <span className="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-semibold">
+            <span className="text-[11px] px-2.5 py-1 rounded-full border badge-amber font-semibold">
               Educational Only — Not Investment Advice
             </span>
           )}
           {app.interactiveMode === 'weather' && (
-            <span className="text-[11px] px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-semibold">
+            <span className="text-[11px] px-2.5 py-1 rounded-full border badge-cyan font-semibold">
               Educational Forecast Demo ≠ Operational NWP
             </span>
           )}
@@ -272,7 +272,7 @@ export const ApplicationsView: React.FC = () => {
                       onClick={() => setWeatherChannel(ch)}
                       className={`px-2.5 py-1 rounded-lg border ${
                         weatherChannel === ch
-                          ? 'bg-[var(--accent-cyan)] text-slate-950 font-semibold border-transparent'
+                          ? 'btn-cyan font-semibold border-transparent'
                           : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)]'
                       }`}
                     >
@@ -385,7 +385,7 @@ export const ApplicationsView: React.FC = () => {
               <div className="lab-elevated p-4 space-y-3">
                 <div className="flex justify-between items-center">
                   <span>Source: <strong className="text-[var(--accent-cyan)]">{sentimentRes.sourceLabel}</strong></span>
-                  <span className={`px-3 py-1 rounded-full font-bold ${sentimentRes.label === 'Positive' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`}>
+                  <span className={`px-3 py-1 rounded-full border font-bold ${sentimentRes.label === 'Positive' ? 'badge-emerald' : 'badge-rose'}`}>
                     {sentimentRes.label} ({Math.round(sentimentRes.positiveProbability * 100)}%)
                   </span>
                 </div>
@@ -425,7 +425,7 @@ export const ApplicationsView: React.FC = () => {
                   onClick={() => setAudioPattern(p.id)}
                   className={`px-3 py-1.5 rounded-lg border font-semibold ${
                     audioPattern === p.id
-                      ? 'bg-[var(--accent-cyan)] text-slate-950 border-transparent'
+                      ? 'btn-cyan border-transparent'
                       : 'bg-[var(--bg-elevated)] border-[var(--border-subtle)]'
                   }`}
                 >

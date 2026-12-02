@@ -286,7 +286,7 @@ export const NNBuilderView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setLayers((prev) => prev.filter((x) => x.id !== layer.id))}
-                          className="p-1 rounded border border-rose-500/40 text-rose-400"
+                          className="p-1 rounded border badge-rose"
                           aria-label="Remove layer"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -391,7 +391,7 @@ export const NNBuilderView: React.FC = () => {
                   </div>
 
                   {item.error && (
-                    <div role="alert" className="mt-2 p-2 rounded bg-rose-500/15 text-rose-300 text-[11px]">
+                    <div role="alert" className="mt-2 p-2 rounded border badge-rose text-[11px]">
                       {item.error}
                     </div>
                   )}
