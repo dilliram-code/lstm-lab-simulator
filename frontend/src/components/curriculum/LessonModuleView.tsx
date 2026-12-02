@@ -34,7 +34,7 @@ import {
   createPresetLSTM,
 } from '../../math/lstmEngine';
 import { Lesson, TeachingMode } from '../../types/lab';
-import { KaTeXBlock } from '../common/KaTeXBlock';
+import { KaTeXBlock, RichMathText } from '../common/KaTeXBlock';
 
 // ============================================================================
 // Module 1 Interactive Companion: Simple Neural Network & Activation Explorer
@@ -81,7 +81,7 @@ const SimpleNeuronLab: React.FC = () => {
               onClick={() => setAct(fn)}
               className={`px-3 py-1 rounded-lg text-xs font-semibold uppercase ${
                 act === fn
-                  ? 'bg-[var(--accent-cyan)] text-slate-950'
+                  ? 'btn-cyan'
                   : 'bg-[var(--bg-elevated)] border border-[var(--border-subtle)]'
               }`}
             >

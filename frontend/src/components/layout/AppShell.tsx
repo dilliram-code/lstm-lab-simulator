@@ -331,8 +331,8 @@ export const AppShell: React.FC<{
             <span
               className={`hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium border ${
                 backendHealth.online
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-                  : 'border-amber-500/40 bg-amber-500/10 text-amber-400'
+                  ? 'badge-emerald'
+                  : 'badge-amber'
               }`}
               title={
                 backendHealth.online
@@ -511,7 +511,7 @@ export const AppShell: React.FC<{
                     onClick={() => setAnimationSpeed(spd)}
                     className={`px-3 py-1.5 rounded-lg capitalize text-xs font-medium border ${
                       animationSpeed === spd
-                        ? 'bg-[var(--accent-cyan)] text-slate-950 border-transparent'
+                        ? 'btn-cyan border-transparent font-semibold'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
                     }`}
                   >
@@ -584,7 +584,7 @@ export const AppShell: React.FC<{
               <div className="lab-elevated p-3">
                 <div className="text-[var(--text-muted)]">Bookmarks</div>
                 <div className="text-lg font-bold flex items-center gap-1">
-                  <Bookmark className="w-3.5 h-3.5 text-amber-400" />
+                  <Bookmark className="w-3.5 h-3.5 tone-amber" />
                   {state.bookmarks.length}
                 </div>
               </div>
@@ -597,7 +597,7 @@ export const AppShell: React.FC<{
                   resetProgress();
                   profileDialogRef.current?.close();
                 }}
-                className="px-3 py-1.5 rounded-lg border border-rose-500/40 text-rose-400 hover:bg-rose-500/10"
+                className="px-3 py-1.5 rounded-lg border badge-rose font-semibold"
               >
                 Reset Progress
               </button>

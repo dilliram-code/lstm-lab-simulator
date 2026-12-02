@@ -46,23 +46,23 @@ export const RoadmapView: React.FC = () => {
   > = {
     completed: {
       label: 'Completed',
-      badgeClass: 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300',
-      icon: <CheckCircle2 className="w-4 h-4 text-emerald-400" />,
+      badgeClass: 'badge-emerald',
+      icon: <CheckCircle2 className="w-4 h-4 tone-emerald" />,
     },
     'in-progress': {
       label: 'In Progress',
-      badgeClass: 'border-blue-500/50 bg-blue-500/15 text-blue-300',
-      icon: <Clock className="w-4 h-4 text-blue-400" />,
+      badgeClass: 'badge-blue',
+      icon: <Clock className="w-4 h-4 tone-blue" />,
     },
     'assessment-required': {
       label: 'Assessment Required',
-      badgeClass: 'border-amber-500/50 bg-amber-500/15 text-amber-300',
-      icon: <ShieldAlert className="w-4 h-4 text-amber-400" />,
+      badgeClass: 'badge-amber',
+      icon: <ShieldAlert className="w-4 h-4 tone-amber" />,
     },
     available: {
       label: 'Available',
-      badgeClass: 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300',
-      icon: <Circle className="w-4 h-4 text-cyan-400" />,
+      badgeClass: 'badge-cyan',
+      icon: <Circle className="w-4 h-4 tone-cyan" />,
     },
     'not-started': {
       label: 'Not Started (Prereqs Recommended)',

@@ -53,7 +53,7 @@ export const DashboardView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Hero Banner with Continue Learning */}
-      <section className="lab-card p-6 bg-gradient-to-br from-blue-950/60 via-[var(--bg-surface)] to-cyan-950/40 border-[var(--border-strong)]">
+      <section className="lab-card lab-hero p-6 border-[var(--border-strong)]">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--glow-cyan)] text-[var(--accent-cyan)]">
@@ -131,7 +131,7 @@ export const DashboardView: React.FC = () => {
         <div className="lab-card p-4">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
             <span>Learning Time</span>
-            <Clock className="w-4 h-4 text-amber-400" />
+            <Clock className="w-4 h-4 tone-amber" />
           </div>
           <div className="text-2xl font-bold mt-1">{mins}m</div>
           <div className="text-[11px] text-[var(--text-secondary)]">Active lab session</div>
@@ -184,7 +184,7 @@ export const DashboardView: React.FC = () => {
           <button
             type="button"
             onClick={() => navigateTo(rec.lesson.moduleId, rec.lesson.id)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent-cyan)] text-slate-950 font-semibold text-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg btn-cyan font-semibold text-xs"
           >
             <span>Open Recommended Lesson</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export const DashboardView: React.FC = () => {
         <div className="lab-card p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold">Achievements & Badges</h2>
-            <Award className="w-4 h-4 text-amber-400" />
+            <Award className="w-4 h-4 tone-amber" />
           </div>
           <ul className="space-y-2 list-none p-0 m-0">
             {state.achievements.map((ach) => (
@@ -203,7 +203,7 @@ export const DashboardView: React.FC = () => {
                 key={ach}
                 className="flex items-center gap-2 text-xs px-3 py-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)]"
               >
-                <Award className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <Award className="w-3.5 h-3.5 tone-amber shrink-0" />
                 <span>{ach}</span>
               </li>
             ))}
@@ -243,7 +243,7 @@ export const DashboardView: React.FC = () => {
                   onClick={() => navigateTo(node.section)}
                   className={`px-3 py-2 rounded-lg text-xs border text-left transition-colors ${
                     done
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                      ? 'badge-emerald'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--accent-blue)]'
                   }`}
                 >
