@@ -25,11 +25,31 @@
   --text-muted: light-dark(#5d7094, #7c91bc);
 
   --accent-blue: light-dark(#1d5eff, #3b82f6);
-  --accent-cyan: light-dark(#0891b2, #22d3ee);
+  --accent-cyan: light-dark(#0e7490, #22d3ee);
   --accent-violet: light-dark(#6d28d9, #a78bfa);
-  --accent-green: light-dark(#059669, #34d399);
-  --accent-amber: light-dark(#d97706, #fbbf24);
-  --accent-coral: light-dark(#e11d48, #fb7185);
+  --accent-green: light-dark(#047857, #34d399);
+  --accent-amber: light-dark(#b45309, #fbbf24);
+  --accent-coral: light-dark(#be123c, #fb7185);
+
+  /* High-contrast semantic tone tokens (WCAG AA/AAA in BOTH light & dark mode) */
+  --tone-blue: light-dark(#1d4ed8, #93c5fd);
+  --tone-cyan: light-dark(#0e7490, #67e8f9);
+  --tone-emerald: light-dark(#065f46, #6ee7b7);
+  --tone-amber: light-dark(#92400e, #fcd34d);
+  --tone-violet: light-dark(#5b21b6, #c4b5fd);
+  --tone-rose: light-dark(#9f1239, #fda4af);
+  --tone-sky: light-dark(#0369a1, #7dd3fc);
+
+  --tint-emerald: light-dark(rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.14));
+  --tint-amber: light-dark(rgba(217, 119, 6, 0.13), rgba(245, 158, 11, 0.14));
+  --tint-rose: light-dark(rgba(225, 29, 72, 0.12), rgba(244, 63, 94, 0.15));
+  --tint-blue: light-dark(rgba(37, 99, 235, 0.12), rgba(59, 130, 246, 0.15));
+  --tint-cyan: light-dark(rgba(8, 145, 178, 0.12), rgba(34, 211, 238, 0.14));
+
+  --hero-gradient: light-dark(
+    linear-gradient(135deg, #e0ecff 0%, #ffffff 55%, #e6f9f5 100%),
+    linear-gradient(135deg, rgba(23, 37, 84, 0.72) 0%, #0d1529 55%, rgba(8, 51, 68, 0.5) 100%)
+  );
 
   --glow-blue: light-dark(rgba(29, 94, 255, 0.14), rgba(59, 130, 246, 0.28));
   --glow-cyan: light-dark(rgba(8, 145, 178, 0.14), rgba(34, 211, 238, 0.25));
@@ -68,6 +88,65 @@ code, pre, .font-mono {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: 0.625rem;
+}
+
+.lab-hero {
+  background: var(--hero-gradient);
+}
+
+.tone-blue { color: var(--tone-blue); }
+.tone-cyan { color: var(--tone-cyan); }
+.tone-emerald { color: var(--tone-emerald); }
+.tone-amber { color: var(--tone-amber); }
+.tone-violet { color: var(--tone-violet); }
+.tone-rose { color: var(--tone-rose); }
+.tone-sky { color: var(--tone-sky); }
+
+.badge-emerald {
+  background-color: var(--tint-emerald);
+  color: var(--tone-emerald);
+  border-color: light-dark(rgba(5, 150, 105, 0.4), rgba(16, 185, 129, 0.45));
+}
+
+.badge-amber {
+  background-color: var(--tint-amber);
+  color: var(--tone-amber);
+  border-color: light-dark(rgba(180, 83, 9, 0.4), rgba(245, 158, 11, 0.45));
+}
+
+.badge-rose {
+  background-color: var(--tint-rose);
+  color: var(--tone-rose);
+  border-color: light-dark(rgba(190, 18, 60, 0.4), rgba(244, 63, 94, 0.45));
+}
+
+.badge-blue {
+  background-color: var(--tint-blue);
+  color: var(--tone-blue);
+  border-color: light-dark(rgba(29, 78, 216, 0.4), rgba(59, 130, 246, 0.45));
+}
+
+.badge-cyan {
+  background-color: var(--tint-cyan);
+  color: var(--tone-cyan);
+  border-color: light-dark(rgba(14, 116, 144, 0.4), rgba(34, 211, 238, 0.45));
+}
+
+.btn-cyan {
+  background-color: var(--accent-cyan);
+  color: light-dark(#ffffff, #020617);
+}
+
+.btn-green {
+  background-color: var(--accent-green);
+  color: light-dark(#ffffff, #020617);
+}
+
+/* Dark-pinned surface for code/diagram blocks that intentionally use deep midnight backgrounds */
+.surface-code-dark {
+  color-scheme: dark;
+  background-color: #060b18;
+  color: #e2e8f0;
 }
 
 /* Accessible focus rings */
