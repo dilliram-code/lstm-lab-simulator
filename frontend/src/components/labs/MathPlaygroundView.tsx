@@ -181,7 +181,7 @@ export const MathPlaygroundView: React.FC = () => {
                   onClick={() => setScalarFn(fn)}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold uppercase ${
                     scalarFn === fn
-                      ? 'bg-[var(--accent-cyan)] text-slate-950'
+                      ? 'btn-cyan'
                       : 'bg-[var(--bg-elevated)] border border-[var(--border-subtle)]'
                   }`}
                 >
@@ -300,7 +300,7 @@ export const MathPlaygroundView: React.FC = () => {
                 onClick={() => setMatrixOp(op.id)}
                 className={`px-3 py-1.5 rounded-lg font-semibold ${
                   matrixOp === op.id
-                    ? 'bg-[var(--accent-cyan)] text-slate-950'
+                    ? 'btn-cyan'
                     : 'bg-[var(--bg-elevated)] border border-[var(--border-subtle)]'
                 }`}
               >
@@ -360,7 +360,7 @@ export const MathPlaygroundView: React.FC = () => {
           </div>
 
           {matrixResult.error ? (
-            <div role="alert" className="p-3 rounded-lg bg-rose-500/15 border border-rose-500 text-rose-300">
+            <div role="alert" className="p-3 rounded-lg border badge-rose">
               {matrixResult.error}
             </div>
           ) : (

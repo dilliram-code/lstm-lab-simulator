@@ -167,12 +167,12 @@ export const ForwardPropagationView: React.FC = () => {
                   <td className="py-2 pr-3">{tr.x_t[0].toFixed(2)}</td>
                   <td className="py-2 pr-3">{active ? tr.h_prev[0].toFixed(4) : '—'}</td>
                   <td className="py-2 pr-3">{active ? tr.C_prev[0].toFixed(4) : '—'}</td>
-                  <td className="py-2 pr-3 text-amber-400">{active ? tr.f_t[0].toFixed(4) : '—'}</td>
-                  <td className="py-2 pr-3 text-emerald-400">{active ? tr.i_t[0].toFixed(4) : '—'}</td>
-                  <td className="py-2 pr-3 text-violet-400">{active ? tr.C_tilde[0].toFixed(4) : '—'}</td>
-                  <td className="py-2 pr-3 text-cyan-400 font-bold">{active ? tr.C_t[0].toFixed(4) : '—'}</td>
-                  <td className="py-2 pr-3 text-sky-400">{active ? tr.o_t[0].toFixed(4) : '—'}</td>
-                  <td className="py-2 text-blue-400 font-bold">{active ? tr.h_t[0].toFixed(4) : '—'}</td>
+                  <td className="py-2 pr-3 tone-amber">{active ? tr.f_t[0].toFixed(4) : '—'}</td>
+                  <td className="py-2 pr-3 tone-emerald">{active ? tr.i_t[0].toFixed(4) : '—'}</td>
+                  <td className="py-2 pr-3 tone-violet">{active ? tr.C_tilde[0].toFixed(4) : '—'}</td>
+                  <td className="py-2 pr-3 tone-cyan font-bold">{active ? tr.C_t[0].toFixed(4) : '—'}</td>
+                  <td className="py-2 pr-3 tone-sky">{active ? tr.o_t[0].toFixed(4) : '—'}</td>
+                  <td className="py-2 tone-blue font-bold">{active ? tr.h_t[0].toFixed(4) : '—'}</td>
                 </tr>
               );
             })}
@@ -205,19 +205,19 @@ export const ForwardPropagationView: React.FC = () => {
             Inspected Step t={Math.min(selectedStep, executedSteps - 1) + 1} Worked Calculation
           </div>
           <div>z_t = [h_(t-1), x_t] = [{inspected.z_t.map((v) => v.toFixed(4)).join(', ')}]</div>
-          <div className="text-amber-300">
+          <div className="tone-amber">
             f_t = σ({inspected.a_f[0].toFixed(4)}) = {inspected.f_t[0].toFixed(4)}
           </div>
-          <div className="text-emerald-300">
+          <div className="tone-emerald">
             i_t = σ({inspected.a_i[0].toFixed(4)}) = {inspected.i_t[0].toFixed(4)}
           </div>
-          <div className="text-violet-300">
+          <div className="tone-violet">
             C̃_t = tanh({inspected.a_C[0].toFixed(4)}) = {inspected.C_tilde[0].toFixed(4)}
           </div>
-          <div className="text-cyan-300 font-bold">
+          <div className="tone-cyan font-bold">
             C_t = {inspected.retainedMemory[0].toFixed(4)} + {inspected.addedMemory[0].toFixed(4)} = {inspected.C_t[0].toFixed(4)}
           </div>
-          <div className="text-blue-300 font-bold">
+          <div className="tone-blue font-bold">
             h_t = {inspected.o_t[0].toFixed(4)} × tanh({inspected.C_t[0].toFixed(4)}) = {inspected.h_t[0].toFixed(4)}
           </div>
         </div>
@@ -296,9 +296,9 @@ export const BPTTLabView: React.FC = () => {
       {/* Unrolled Bi-Directional Flow Selector */}
       <div className="lab-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-emerald-400">Forward Propagation (t=1 → t=5)</span>
+          <span className="font-bold tone-emerald">Forward Propagation (t=1 → t=5)</span>
           <span className="font-mono">Total MSE Loss = {bptt.totalLoss.toFixed(5)}</span>
-          <span className="font-bold text-rose-400">← Backward Gradients (t=5 → t=1)</span>
+          <span className="font-bold tone-rose">← Backward Gradients (t=5 → t=1)</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
@@ -313,11 +313,11 @@ export const BPTTLabView: React.FC = () => {
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]'
               }`}
             >
-              <div className="font-bold text-[var(--accent-cyan)]">Step t={st.t}</div>
+              <div className="font-bold tone-cyan">Step t={st.t}</div>
               <div className="font-mono text-[11px] mt-1">ŷ={st.y_hat[0].toFixed(3)} / y={st.y_target[0].toFixed(2)}</div>
-              <div className="font-mono text-[11px] text-amber-300">loss_t={st.loss_t.toFixed(4)}</div>
-              <div className="font-mono text-[11px] text-rose-300 mt-1">∂L/∂C_t={st.dL_dC_t[0].toFixed(4)}</div>
-              <div className="font-mono text-[11px] text-violet-300">∂L/∂h_t={st.dL_dh_t[0].toFixed(4)}</div>
+              <div className="font-mono text-[11px] tone-amber">loss_t={st.loss_t.toFixed(4)}</div>
+              <div className="font-mono text-[11px] tone-rose mt-1">∂L/∂C_t={st.dL_dC_t[0].toFixed(4)}</div>
+              <div className="font-mono text-[11px] tone-violet">∂L/∂h_t={st.dL_dh_t[0].toFixed(4)}</div>
             </button>
           ))}
         </div>
@@ -333,8 +333,8 @@ export const BPTTLabView: React.FC = () => {
           <div className="grid grid-cols-2 gap-2 font-mono">
             <div className="lab-elevated p-2.5">Loss L_t = {stepDetail.loss_t.toFixed(5)}</div>
             <div className="lab-elevated p-2.5">∂L/∂ŷ_t = {stepDetail.dL_dy_hat[0].toFixed(5)}</div>
-            <div className="lab-elevated p-2.5 text-rose-300">∂L/∂h_t = {stepDetail.dL_dh_t[0].toFixed(5)}</div>
-            <div className="lab-elevated p-2.5 text-cyan-300">∂L/∂C_t = {stepDetail.dL_dC_t[0].toFixed(5)}</div>
+            <div className="lab-elevated p-2.5 tone-rose">∂L/∂h_t = {stepDetail.dL_dh_t[0].toFixed(5)}</div>
+            <div className="lab-elevated p-2.5 tone-cyan">∂L/∂C_t = {stepDetail.dL_dC_t[0].toFixed(5)}</div>
             <div className="lab-elevated p-2.5">∂L/∂f_t = {stepDetail.dL_df_t[0].toFixed(5)}</div>
             <div className="lab-elevated p-2.5">∂L/∂i_t = {stepDetail.dL_di_t[0].toFixed(5)}</div>
             <div className="lab-elevated p-2.5">∂L/∂C̃_t = {stepDetail.dL_dC_tilde[0].toFixed(5)}</div>
@@ -344,7 +344,7 @@ export const BPTTLabView: React.FC = () => {
           <div className="p-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-1 font-mono">
             <div>
               Global Gradient Norm: <strong>{bptt.gradNormBeforeClip.toFixed(5)}</strong> → After Clip:{' '}
-              <strong className={bptt.clipped ? 'text-amber-400' : 'text-emerald-400'}>
+              <strong className={bptt.clipped ? 'tone-amber' : 'tone-emerald'}>
                 {bptt.gradNormAfterClip.toFixed(5)} {bptt.clipped ? '(CLIPPED)' : '(Unclipped)'}
               </strong>
             </div>
