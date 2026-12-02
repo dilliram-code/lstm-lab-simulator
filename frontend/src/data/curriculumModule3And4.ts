@@ -455,7 +455,7 @@ const RAW_M4 = [
 ];
 
 const mapRaw = (
-  raw: typeof RAW_M3,
+  raw: Array<(typeof RAW_M3)[number] | (typeof RAW_M4)[number]>,
   moduleId: 'intro-lstm' | 'architecture',
   moduleName: string,
   prefix: string,
