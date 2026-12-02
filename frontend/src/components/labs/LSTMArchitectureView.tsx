@@ -847,7 +847,7 @@ export const LSTMArchitectureView: React.FC = () => {
                 </div>
                 <div className="p-2.5 rounded-lg bg-[var(--bg-elevated)]">
                   <strong>Live Numerical Value (Canonical 1D Preset):</strong>{' '}
-                  <code className="text-emerald-400">{liveValueMap[selectedId]}</code>
+                  <code className="tone-emerald font-bold">{liveValueMap[selectedId]}</code>
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text-primary)]">Practical Analogy: </span>
@@ -855,9 +855,9 @@ export const LSTMArchitectureView: React.FC = () => {
                 </div>
                 <div>
                   <span className="font-bold text-[var(--text-primary)]">Next Component: </span>
-                  <span className="text-[var(--accent-blue)]">{activeSpec.nextComponent}</span>
+                  <span className="tone-blue font-semibold">{activeSpec.nextComponent}</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200">
+                <div className="p-2.5 rounded-lg border badge-amber">
                   <strong>Common Mistake: </strong>
                   {activeSpec.mistakes}
                 </div>
@@ -900,15 +900,15 @@ export const LSTMArchitectureView: React.FC = () => {
                         </span>
                       </div>
                       <div className="space-y-1 font-mono text-[11px]">
-                        <div className="text-emerald-400">x_{idx + 1} = {tr.x_t[0].toFixed(2)}</div>
-                        <div className="text-cyan-300">C_{idx + 1} = {tr.C_t[0].toFixed(4)}</div>
-                        <div className="text-blue-300">h_{idx + 1} = {tr.h_t[0].toFixed(4)}</div>
+                        <div className="tone-emerald">x_{idx + 1} = {tr.x_t[0].toFixed(2)}</div>
+                        <div className="tone-cyan">C_{idx + 1} = {tr.C_t[0].toFixed(4)}</div>
+                        <div className="tone-blue">h_{idx + 1} = {tr.h_t[0].toFixed(4)}</div>
                       </div>
                     </button>
                     {idx < 4 && (
                       <div className="flex flex-col justify-center items-center text-[10px] font-mono text-[var(--text-muted)] shrink-0">
-                        <span className="text-cyan-400">C_{idx + 1} →</span>
-                        <span className="text-blue-400 mt-2">h_{idx + 1} →</span>
+                        <span className="tone-cyan">C_{idx + 1} →</span>
+                        <span className="tone-blue mt-2">h_{idx + 1} →</span>
                       </div>
                     )}
                   </React.Fragment>
@@ -923,11 +923,11 @@ export const LSTMArchitectureView: React.FC = () => {
             return (
               <div className="lab-elevated p-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 text-xs font-mono">
                 <div><div className="text-[var(--text-muted)]">Input x_{selectedStep + 1}</div><div className="font-bold">{st.x_t[0].toFixed(4)}</div></div>
-                <div><div className="text-[var(--text-muted)]">Forget f_{selectedStep + 1}</div><div className="font-bold text-amber-400">{st.f_t[0].toFixed(4)}</div></div>
-                <div><div className="text-[var(--text-muted)]">Input i_{selectedStep + 1}</div><div className="font-bold text-emerald-400">{st.i_t[0].toFixed(4)}</div></div>
-                <div><div className="text-[var(--text-muted)]">Cand C̃_{selectedStep + 1}</div><div className="font-bold text-violet-400">{st.C_tilde[0].toFixed(4)}</div></div>
-                <div><div className="text-[var(--text-muted)]">Cell C_{selectedStep + 1}</div><div className="font-bold text-cyan-400">{st.C_t[0].toFixed(4)}</div></div>
-                <div><div className="text-[var(--text-muted)]">Hidden h_{selectedStep + 1}</div><div className="font-bold text-blue-400">{st.h_t[0].toFixed(4)}</div></div>
+                <div><div className="text-[var(--text-muted)]">Forget f_{selectedStep + 1}</div><div className="font-bold tone-amber">{st.f_t[0].toFixed(4)}</div></div>
+                <div><div className="text-[var(--text-muted)]">Input i_{selectedStep + 1}</div><div className="font-bold tone-emerald">{st.i_t[0].toFixed(4)}</div></div>
+                <div><div className="text-[var(--text-muted)]">Cand C̃_{selectedStep + 1}</div><div className="font-bold tone-violet">{st.C_tilde[0].toFixed(4)}</div></div>
+                <div><div className="text-[var(--text-muted)]">Cell C_{selectedStep + 1}</div><div className="font-bold tone-cyan">{st.C_t[0].toFixed(4)}</div></div>
+                <div><div className="text-[var(--text-muted)]">Hidden h_{selectedStep + 1}</div><div className="font-bold tone-blue">{st.h_t[0].toFixed(4)}</div></div>
               </div>
             );
           })()}

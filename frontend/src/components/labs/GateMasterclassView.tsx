@@ -93,7 +93,7 @@ export const GateMasterclassView: React.FC = () => {
       {/* 1. FORGET GATE */}
       {tab === 'forget' && (
         <section className="lab-card p-5 space-y-4">
-          <h2 className="text-lg font-bold text-amber-400">Forget Gate Masterclass</h2>
+          <h2 className="text-lg font-bold tone-amber">Forget Gate Masterclass</h2>
           <KaTeXBlock latex="f_t = \sigma(W_f [h_{t-1}; x_t] + b_f), \quad \text{Retained} = f_t \odot C_{t-1}" displayMode />
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
             When context changes (e.g., a new subject in a paragraph or a new weather front), old memory dimensions become stale.
@@ -136,7 +136,7 @@ export const GateMasterclassView: React.FC = () => {
                   className="w-full"
                   aria-label={`C prev dim ${d}`}
                 />
-                <div className="flex justify-between font-mono text-amber-400">
+                <div className="flex justify-between font-mono tone-amber">
                   <span>f_t[{d}]</span>
                   <span>{fVec[d].toFixed(2)}</span>
                 </div>
@@ -163,7 +163,7 @@ export const GateMasterclassView: React.FC = () => {
             before={cPrev}
             gate={fVec}
             after={retained}
-            accent="text-amber-400"
+            accent="tone-amber"
           />
         </section>
       )}
@@ -171,7 +171,7 @@ export const GateMasterclassView: React.FC = () => {
       {/* 2. INPUT GATE */}
       {tab === 'input' && (
         <section className="lab-card p-5 space-y-4">
-          <h2 className="text-lg font-bold text-emerald-400">Input Gate Masterclass</h2>
+          <h2 className="text-lg font-bold tone-emerald">Input Gate Masterclass</h2>
           <KaTeXBlock latex="i_t = \sigma(W_i [h_{t-1}; x_t] + b_i), \quad \text{Added} = i_t \odot \tilde{C}_t" displayMode />
           <p className="text-xs text-[var(--text-secondary)]">
             Not every incoming token deserves permanent storage—filler words like "um" or transient sensor spikes should be blocked.
@@ -180,7 +180,7 @@ export const GateMasterclassView: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             {[0, 1, 2].map((d) => (
               <div key={d} className="lab-elevated p-3 space-y-2">
-                <div className="flex justify-between font-mono text-emerald-400">
+                <div className="flex justify-between font-mono tone-emerald">
                   <span>Input Gate i_t[{d}]</span>
                   <span>{iVec[d].toFixed(2)}</span>
                 </div>
@@ -208,7 +208,7 @@ export const GateMasterclassView: React.FC = () => {
             before={cTilde}
             gate={iVec}
             after={added}
-            accent="text-emerald-400"
+            accent="tone-emerald"
           />
         </section>
       )}
@@ -216,7 +216,7 @@ export const GateMasterclassView: React.FC = () => {
       {/* 3. CANDIDATE STATE */}
       {tab === 'candidate' && (
         <section className="lab-card p-5 space-y-4">
-          <h2 className="text-lg font-bold text-violet-400">Candidate Cell State Masterclass</h2>
+          <h2 className="text-lg font-bold tone-violet">Candidate Cell State Masterclass</h2>
           <KaTeXBlock latex="\tilde{C}_t = \tanh(W_C [h_{t-1}; x_t] + b_C) \in (-1, 1)^H" displayMode />
           <p className="text-xs text-[var(--text-secondary)]">
             Candidate memory uses <code>tanh</code> so proposals are strictly bounded in (-1, +1) and zero-centered—enabling both positive additions and negative subtractions to cell memory.
@@ -224,7 +224,7 @@ export const GateMasterclassView: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             {[0, 1, 2].map((d) => (
               <div key={d} className="lab-elevated p-3 space-y-2">
-                <div className="flex justify-between font-mono text-violet-400">
+                <div className="flex justify-between font-mono tone-violet">
                   <span>Candidate C̃_t[{d}]</span>
                   <span>{cTilde[d].toFixed(2)}</span>
                 </div>
@@ -253,29 +253,29 @@ export const GateMasterclassView: React.FC = () => {
       {/* 4. CELL STATE (PATHWAY A + PATHWAY B) */}
       {tab === 'cell' && (
         <section className="lab-card p-5 space-y-4">
-          <h2 className="text-lg font-bold text-cyan-400">Cell State Masterclass: Dual Pathway Memory Storage</h2>
+          <h2 className="text-lg font-bold tone-cyan">Cell State Masterclass: Dual Pathway Memory Storage</h2>
           <KaTeXBlock latex="C_t = \underbrace{f_t \odot C_{t-1}}_{\text{Pathway A: Retention}} + \underbrace{i_t \odot \tilde{C}_t}_{\text{Pathway B: New Info}}" displayMode />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div className="p-4 rounded-xl border border-amber-500/40 bg-amber-500/5 space-y-2">
-              <div className="font-bold text-amber-400 uppercase">Pathway A: C_(t-1) → Forget Gate → Retained</div>
+              <div className="font-bold tone-amber uppercase">Pathway A: C_(t-1) → Forget Gate → Retained</div>
               <div className="font-mono">C_(t-1) = [{cPrev.map((v) => v.toFixed(2)).join(', ')}]</div>
               <div className="font-mono">f_t = [{fVec.map((v) => v.toFixed(2)).join(', ')}]</div>
-              <div className="font-mono font-bold text-amber-300">
+              <div className="font-mono font-bold tone-amber">
                 Retained = [{retained.map((v) => v.toFixed(3)).join(', ')}]
               </div>
             </div>
             <div className="p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/5 space-y-2">
-              <div className="font-bold text-emerald-400 uppercase">Pathway B: C̃_t → Input Gate → Added</div>
+              <div className="font-bold tone-emerald uppercase">Pathway B: C̃_t → Input Gate → Added</div>
               <div className="font-mono">C̃_t = [{cTilde.map((v) => v.toFixed(2)).join(', ')}]</div>
               <div className="font-mono">i_t = [{iVec.map((v) => v.toFixed(2)).join(', ')}]</div>
-              <div className="font-mono font-bold text-emerald-300">
+              <div className="font-mono font-bold tone-emerald">
                 Added = [{added.map((v) => v.toFixed(3)).join(', ')}]
               </div>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl border border-cyan-500 bg-cyan-500/10 text-center space-y-1">
-            <div className="text-xs font-bold uppercase text-cyan-300">Combined Updated Cell State C_t = Pathway A + Pathway B</div>
+          <div className="p-4 rounded-xl border badge-cyan text-center space-y-1">
+            <div className="text-xs font-bold uppercase tone-cyan">Combined Updated Cell State C_t = Pathway A + Pathway B</div>
             <div className="text-lg font-mono font-bold">
               C_t = [{cCurr.map((v) => v.toFixed(4)).join(', ')}]
             </div>
@@ -290,7 +290,7 @@ export const GateMasterclassView: React.FC = () => {
       {/* 5. OUTPUT GATE */}
       {tab === 'output' && (
         <section className="lab-card p-5 space-y-4">
-          <h2 className="text-lg font-bold text-sky-400">Output Gate Masterclass</h2>
+          <h2 className="text-lg font-bold tone-sky">Output Gate Masterclass</h2>
           <KaTeXBlock latex="o_t = \sigma(W_o [h_{t-1}; x_t] + b_o)" displayMode />
           <p className="text-xs text-[var(--text-secondary)]">
             The Output Gate controls which dimensions of internal memory <code>C_t</code> are exposed through <code>h_t</code> right now.
@@ -299,7 +299,7 @@ export const GateMasterclassView: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             {[0, 1, 2].map((d) => (
               <div key={d} className="lab-elevated p-3 space-y-2">
-                <div className="flex justify-between font-mono text-sky-400">
+                <div className="flex justify-between font-mono tone-sky">
                   <span>Output Gate o_t[{d}]</span>
                   <span>{oVec[d].toFixed(2)}</span>
                 </div>
@@ -328,7 +328,7 @@ export const GateMasterclassView: React.FC = () => {
       {/* 6. HIDDEN STATE */}
       {tab === 'hidden' && (
         <section className="lab-card p-5 space-y-4">
-          <h2 className="text-lg font-bold text-blue-400">Hidden State Masterclass: Cell State vs Hidden State</h2>
+          <h2 className="text-lg font-bold tone-blue">Hidden State Masterclass: Cell State vs Hidden State</h2>
           <KaTeXBlock latex="h_t = o_t \odot \tanh(C_t)" displayMode />
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
@@ -345,10 +345,10 @@ export const GateMasterclassView: React.FC = () => {
                 {[0, 1, 2].map((d) => (
                   <tr key={d} className="border-b border-[var(--border-subtle)]/50">
                     <th scope="row" className="py-2 pr-4 font-sans">dim {d}</th>
-                    <td className="py-2 pr-4 text-cyan-400">{cCurr[d].toFixed(4)}</td>
-                    <td className="py-2 pr-4 text-violet-400">{tanhC[d].toFixed(4)}</td>
-                    <td className="py-2 pr-4 text-sky-400">{oVec[d].toFixed(2)}</td>
-                    <td className="py-2 font-bold text-blue-400">{hCurr[d].toFixed(4)}</td>
+                    <td className="py-2 pr-4 tone-cyan">{cCurr[d].toFixed(4)}</td>
+                    <td className="py-2 pr-4 tone-violet">{tanhC[d].toFixed(4)}</td>
+                    <td className="py-2 pr-4 tone-sky">{oVec[d].toFixed(2)}</td>
+                    <td className="py-2 font-bold tone-blue">{hCurr[d].toFixed(4)}</td>
                   </tr>
                 ))}
               </tbody>

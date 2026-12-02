@@ -384,7 +384,7 @@ const MemoryNotebookAnalogy: React.FC = () => {
         <h2 className="text-base font-bold">Module 3 Interactive Analogy: The LSTM Memory Notebook</h2>
         <p className="text-xs text-[var(--text-secondary)]">
           Control how old memory is erased, new notes are written, and current answers are spoken.{' '}
-          <strong className="text-amber-400">
+          <strong className="tone-amber">
             Educational Note: This notebook metaphor illustrates the intuition; real LSTM cells execute learned
             continuous vector arithmetic rather than storing discrete text.
           </strong>
@@ -422,11 +422,11 @@ const MemoryNotebookAnalogy: React.FC = () => {
         <div className="lab-elevated p-4 space-y-2.5 flex flex-col justify-center">
           <div className="p-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex justify-between">
             <span>1. Retained Old Note (f_t · C_(t-1))</span>
-            <span className="font-mono font-bold text-amber-400">{retained.toFixed(4)}</span>
+            <span className="font-mono font-bold tone-amber">{retained.toFixed(4)}</span>
           </div>
           <div className="p-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex justify-between">
             <span>2. Added New Note (i_t · C_tilde)</span>
-            <span className="font-mono font-bold text-emerald-400">{added.toFixed(4)}</span>
+            <span className="font-mono font-bold tone-emerald">{added.toFixed(4)}</span>
           </div>
           <div className="p-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--accent-cyan)] flex justify-between">
             <span className="font-semibold">3. Updated Notebook C_t</span>
@@ -521,7 +521,7 @@ export const LessonModuleView: React.FC<{
               aria-pressed={isBookmarked}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs border ${
                 isBookmarked
-                  ? 'border-amber-400 text-amber-400 bg-amber-500/10'
+                  ? 'badge-amber'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
               }`}
             >
@@ -545,7 +545,7 @@ export const LessonModuleView: React.FC<{
                   active
                     ? 'bg-[var(--accent-blue)] text-white border-transparent'
                     : done
-                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                      ? 'badge-emerald'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
                 }`}
               >
@@ -573,7 +573,7 @@ export const LessonModuleView: React.FC<{
                 onClick={() => setTeachingMode(m.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
                   state.teachingMode === m.id
-                    ? 'bg-[var(--accent-cyan)] text-slate-950'
+                    ? 'btn-cyan'
                     : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -651,7 +651,9 @@ export const LessonModuleView: React.FC<{
               </div>
             </div>
             <h3 className="font-bold text-base">{guidedBlocks[guidedStep].title}</h3>
-            <p className="text-sm text-[var(--text-secondary)]">{guidedBlocks[guidedStep].body}</p>
+            <p className="text-sm text-[var(--text-secondary)]">
+              <RichMathText text={guidedBlocks[guidedStep].body} />
+            </p>
           </div>
         )}
 
@@ -659,7 +661,9 @@ export const LessonModuleView: React.FC<{
         <section className="space-y-4">
           <div>
             <h2 className="text-base font-bold">Concept Introduction</h2>
-            <p className="text-[var(--text-secondary)] mt-1">{activeLesson.conceptIntroduction}</p>
+            <p className="text-[var(--text-secondary)] mt-1">
+              <RichMathText text={activeLesson.conceptIntroduction} />
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-3">
@@ -670,8 +674,10 @@ export const LessonModuleView: React.FC<{
                   : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
               }`}
             >
-              <div className="text-xs font-bold text-emerald-400 uppercase mb-1">Beginner Explanation</div>
-              <p className="text-sm m-0">{activeLesson.beginnerExplanation}</p>
+              <div className="text-xs font-bold tone-emerald uppercase mb-1">Beginner Explanation</div>
+              <p className="text-sm m-0">
+                <RichMathText text={activeLesson.beginnerExplanation} />
+              </p>
             </div>
 
             <div
@@ -681,8 +687,10 @@ export const LessonModuleView: React.FC<{
                   : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
               }`}
             >
-              <div className="text-xs font-bold text-blue-400 uppercase mb-1">Technical Explanation</div>
-              <p className="text-sm m-0">{activeLesson.technicalExplanation}</p>
+              <div className="text-xs font-bold tone-blue uppercase mb-1">Technical Explanation</div>
+              <p className="text-sm m-0">
+                <RichMathText text={activeLesson.technicalExplanation} />
+              </p>
             </div>
 
             <div
@@ -693,7 +701,7 @@ export const LessonModuleView: React.FC<{
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-bold text-violet-400 uppercase">Mathematical Explanation</span>
+                <span className="text-xs font-bold tone-violet uppercase">Mathematical Explanation</span>
                 {activeLesson.mathFormulaLatex && (
                   <button
                     type="button"
@@ -704,7 +712,7 @@ export const LessonModuleView: React.FC<{
                         activeLesson.conceptIntroduction
                       )
                     }
-                    className="inline-flex items-center gap-1 text-[11px] text-[var(--accent-cyan)] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] tone-cyan hover:underline font-semibold"
                   >
                     <Save className="w-3 h-3" /> Save Equation
                   </button>
@@ -715,7 +723,9 @@ export const LessonModuleView: React.FC<{
                   <KaTeXBlock latex={activeLesson.mathFormulaLatex} displayMode />
                 </div>
               )}
-              <p className="text-sm m-0">{activeLesson.mathematicalExplanation}</p>
+              <p className="text-sm m-0">
+                <RichMathText text={activeLesson.mathematicalExplanation} />
+              </p>
             </div>
           </div>
         </section>
@@ -723,15 +733,17 @@ export const LessonModuleView: React.FC<{
         {/* Visual Demonstration & Recommended Lab CTA */}
         <section className="p-4 rounded-xl border border-[var(--accent-cyan)]/40 bg-[var(--glow-cyan)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="text-xs font-bold uppercase text-[var(--accent-cyan)]">
+            <div className="text-xs font-bold uppercase tone-cyan">
               Visual Demonstration & Interactive Activity
             </div>
-            <p className="text-xs mt-1 text-[var(--text-primary)] m-0">{activeLesson.visualDemonstrationNote}</p>
+            <p className="text-xs mt-1 text-[var(--text-primary)] m-0">
+              <RichMathText text={activeLesson.visualDemonstrationNote} />
+            </p>
           </div>
           <button
             type="button"
             onClick={() => navigateTo(activeLesson.recommendedLab.section)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--accent-cyan)] text-slate-950 font-semibold text-xs shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg btn-cyan font-semibold text-xs shrink-0"
           >
             <Compass className="w-3.5 h-3.5" />
             <span>{activeLesson.recommendedLab.label}</span>
@@ -741,40 +753,44 @@ export const LessonModuleView: React.FC<{
         {/* Worked Example */}
         <section className="lab-elevated p-4 space-y-2">
           <h2 className="text-sm font-bold">{activeLesson.workedExample.title}</h2>
-          <p className="text-xs text-[var(--text-secondary)] m-0">{activeLesson.workedExample.setup}</p>
+          <p className="text-xs text-[var(--text-secondary)] m-0">
+            <RichMathText text={activeLesson.workedExample.setup} />
+          </p>
           <ol className="list-decimal pl-5 text-xs space-y-1">
             {activeLesson.workedExample.steps.map((st, i) => (
-              <li key={i} className="font-mono">{st}</li>
+              <li key={i} className="font-mono"><RichMathText text={st} /></li>
             ))}
           </ol>
-          <div className="text-xs font-semibold text-[var(--accent-green)]">
-            Result: {activeLesson.workedExample.result}
+          <div className="text-xs font-semibold tone-emerald">
+            Result: <RichMathText text={activeLesson.workedExample.result} />
           </div>
         </section>
 
         {/* Real-World Connection, Misconceptions, Key Takeaways */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
           <div className="lab-elevated p-4 space-y-1.5">
-            <div className="font-bold text-[var(--accent-blue)] uppercase">Real-World Connection</div>
-            <p className="m-0 text-[var(--text-secondary)]">{activeLesson.realWorldConnection}</p>
+            <div className="font-bold tone-blue uppercase">Real-World Connection</div>
+            <p className="m-0 text-[var(--text-secondary)]">
+              <RichMathText text={activeLesson.realWorldConnection} />
+            </p>
           </div>
           <div className="lab-elevated p-4 space-y-1.5">
-            <div className="font-bold text-amber-400 uppercase flex items-center gap-1">
+            <div className="font-bold tone-amber uppercase flex items-center gap-1">
               <AlertTriangle className="w-3.5 h-3.5" /> Common Misconceptions
             </div>
             <ul className="list-disc pl-4 space-y-1 m-0 text-[var(--text-secondary)]">
               {activeLesson.commonMisconceptions.map((m) => (
-                <li key={m}>{m}</li>
+                <li key={m}><RichMathText text={m} /></li>
               ))}
             </ul>
           </div>
           <div className="lab-elevated p-4 space-y-1.5">
-            <div className="font-bold text-emerald-400 uppercase flex items-center gap-1">
+            <div className="font-bold tone-emerald uppercase flex items-center gap-1">
               <Lightbulb className="w-3.5 h-3.5" /> Key Takeaways
             </div>
             <ul className="list-disc pl-4 space-y-1 m-0 text-[var(--text-secondary)]">
               {activeLesson.keyTakeaways.map((k) => (
-                <li key={k}>{k}</li>
+                <li key={k}><RichMathText text={k} /></li>
               ))}
             </ul>
           </div>
@@ -787,8 +803,10 @@ export const LessonModuleView: React.FC<{
           const correct = picked === kc.correctIndex;
           return (
             <section key={kc.id} className="p-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] space-y-3">
-              <div className="text-xs font-bold uppercase text-[var(--accent-violet)]">Knowledge Check</div>
-              <p className="font-semibold text-sm m-0">{kc.question}</p>
+              <div className="text-xs font-bold uppercase tone-violet">Knowledge Check</div>
+              <p className="font-semibold text-sm m-0">
+                <RichMathText text={kc.question} />
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {kc.options.map((opt, idx) => (
                   <button
@@ -801,18 +819,18 @@ export const LessonModuleView: React.FC<{
                     className={`p-2.5 rounded-lg border text-left text-xs transition-colors ${
                       picked === idx
                         ? idx === kc.correctIndex
-                          ? 'border-emerald-500 bg-emerald-500/15 text-emerald-200'
-                          : 'border-rose-500 bg-rose-500/15 text-rose-200'
+                          ? 'badge-emerald font-semibold'
+                          : 'badge-rose font-semibold'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-blue)]'
                     }`}
                   >
-                    {opt}
+                    <RichMathText text={opt} />
                   </button>
                 ))}
               </div>
               {answered && (
-                <div className={`text-xs p-2.5 rounded-lg ${correct ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}`}>
-                  <strong>{correct ? 'Correct!' : 'Not quite.'}</strong> {kc.explanation}
+                <div className={`text-xs p-2.5 rounded-lg border ${correct ? 'badge-emerald' : 'badge-rose'}`}>
+                  <strong>{correct ? 'Correct!' : 'Not quite.'}</strong> <RichMathText text={kc.explanation} />
                 </div>
               )}
             </section>
@@ -821,9 +839,13 @@ export const LessonModuleView: React.FC<{
 
         {/* Practice Exercise */}
         <section className="lab-elevated p-4 space-y-2 text-xs">
-          <div className="font-bold uppercase text-[var(--accent-cyan)]">Practice Exercise</div>
-          <p className="text-sm m-0">{activeLesson.practiceExercise.prompt}</p>
-          <p className="text-[var(--text-muted)] m-0">Hint: {activeLesson.practiceExercise.hint}</p>
+          <div className="font-bold uppercase tone-cyan">Practice Exercise</div>
+          <p className="text-sm m-0">
+            <RichMathText text={activeLesson.practiceExercise.prompt} />
+          </p>
+          <p className="text-[var(--text-muted)] m-0">
+            Hint: <RichMathText text={activeLesson.practiceExercise.hint} />
+          </p>
           <button
             type="button"
             onClick={() => setShowSolution(!showSolution)}
@@ -832,8 +854,8 @@ export const LessonModuleView: React.FC<{
             {showSolution ? 'Hide Solution' : 'Reveal Worked Solution'}
           </button>
           {showSolution && (
-            <div className="p-3 rounded-lg bg-[var(--bg-surface)] border border-emerald-500/40 font-mono text-emerald-300">
-              {activeLesson.practiceExercise.solution}
+            <div className="p-3 rounded-lg bg-[var(--bg-surface)] border badge-emerald font-mono">
+              <RichMathText text={activeLesson.practiceExercise.solution} />
             </div>
           )}
         </section>
@@ -841,7 +863,7 @@ export const LessonModuleView: React.FC<{
         {/* Summary + Completion + Next Lesson Navigation */}
         <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-xs text-[var(--text-secondary)] m-0 max-w-xl">
-            <strong>Lesson Summary:</strong> {activeLesson.summary}
+            <strong>Lesson Summary:</strong> <RichMathText text={activeLesson.summary} />
           </p>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {prevLesson && (
@@ -859,8 +881,8 @@ export const LessonModuleView: React.FC<{
               onClick={() => markLessonComplete(activeLesson.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold ${
                 isCompleted
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-[var(--accent-green)] text-slate-950'
+                  ? 'badge-emerald border'
+                  : 'btn-green'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -887,7 +909,7 @@ export const LessonModuleView: React.FC<{
                     moduleId === 'foundations' ? 'rnn' : moduleId === 'rnn' ? 'intro-lstm' : 'architecture';
                   navigateTo(nextMod, activeLesson.nextLessonId!);
                 }}
-                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[var(--accent-cyan)] text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg btn-cyan text-xs font-semibold"
               >
                 <span>Next Module</span>
                 <ArrowRight className="w-3.5 h-3.5" />
